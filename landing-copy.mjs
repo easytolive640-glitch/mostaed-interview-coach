@@ -1,5 +1,6 @@
 // Each row follows English, Arabic, French, Spanish, German.
 export const landingCopy={
+forBusinesses:["For Businesses","للشركات","Pour les entreprises","Para empresas","Für Unternehmen"],
 starterPaymobPrice:["EGP 221.01", "٢٢١٫٠١ ج.م.", "221,01 EGP", "221,01 EGP", "221,01 EGP"],
 proPaymobPrice:["EGP 442.57", "٤٤٢٫٥٧ ج.م.", "442,57 EGP", "442,57 EGP", "442,57 EGP"],
 paymobPricingStatus:["Paymob checkout is priced in EGP. One payment covers 30 days.", "ادفع بالجنيه المصري عبر Paymob. الدفعة تغطي ٣٠ يومًا.", "Payez en EGP via Paymob pour 30 jours.", "Paga en EGP con Paymob por 30 días.", "Zahlen Sie in EGP per Paymob für 30 Tage."],
