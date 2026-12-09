@@ -33,3 +33,18 @@ test('tracking rejects arbitrary event names and survives analytics errors',()=>
  const old=global.window;let calls=0;global.window={gtag:()=>{calls++;throw Error('blocked');}};
  try{assert.doesNotThrow(()=>track('evaluation_completed',{language:'english'}));track('secret');assert.equal(calls,1);}finally{global.window=old;}
 });
+
+test('Paymob EGP receipt reports the actual charged amount and deduplicates',()=>{
+ const old=global.window,calls=[],values=new Map();
+ global.window={gtag:(...args)=>calls.push(args),localStorage:{getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)}};
+ const result={active:true,sandbox:false,purchase:{transaction_id:'c'.repeat(64),value:430.31,currency:'EGP',plan:'pro'}};
+ try{
+  for(const value of [0,-1,NaN,Infinity,'430.31'])assert.equal(trackVerifiedPurchase({...result,purchase:{...result.purchase,value}}),false);
+  assert.equal(trackVerifiedPurchase(result),true);
+  assert.equal(trackVerifiedPurchase(result),false);
+  assert.equal(calls.length,1);
+  assert.equal(calls[0][2].currency,'EGP');
+  assert.equal(calls[0][2].value,430.31);
+  assert.equal(calls[0][2].items[0].price,430.31);
+ }finally{global.window=old;}
+});
